@@ -27,6 +27,10 @@ export default function Navbar({ projects }: NavbarProps) {
 
         {/* Navigation Items */}
         <nav className="flex items-center space-x-8 text-sm tracking-wide">
+          {/* Menu Beranda Baru */}
+          <Link href="/" className="hover:text-white transition">
+            Beranda
+          </Link>
           <Link href="/about" className="hover:text-white transition">
             Tentang
           </Link>
