@@ -22,13 +22,8 @@ export const projectType = defineType({
       name: "category",
       title: "Kategori (Medium)",
       type: "string",
-      options: {
-        list: [
-          { title: "Short Video", value: "Short Video" },
-          { title: "Design Graphic", value: "Design Graphic" },
-          { title: "Cerita Pendek", value: "Cerita Pendek" },
-        ],
-      },
+      description:
+        "Bisa diisi bebas (misal: Desain Grafis, Video Pendek, Cerita Pendek, Fotografi). Kategori baru akan otomatis membuat grup menu baru di Navbar.",
       validation: (Rule) => Rule.required(),
     }),
     defineField({
