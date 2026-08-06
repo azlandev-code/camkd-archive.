@@ -38,6 +38,22 @@ export default async function ArchiveDetailPage({ params }: PageProps) {
         title={project.title}
       />
 
+      {/* TAUTAN EKSTERNAL UNIVERSAL (Hanya Tampil Jika externalLink Terisi di CMS) */}
+      {project.externalLink && (
+        <div className="mt-8 text-center">
+          <a
+            href={project.externalLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-300 border border-neutral-800 bg-neutral-950 px-5 py-3 rounded hover:bg-neutral-900 hover:text-white hover:border-neutral-700 transition"
+          >
+            <span>
+              {project.externalLinkLabel || "Kunjungi Platform Asli →"}
+            </span>
+          </a>
+        </div>
+      )}
+
       {/* Seksi Naratif Pendukung */}
       <section className="mt-12 space-y-10 border-t border-neutral-900 pt-10 text-sm leading-relaxed">
         {/* Konsep Utama */}

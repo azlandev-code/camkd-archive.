@@ -2,7 +2,6 @@ import { client } from "./sanity";
 import { CAMKDProject } from "../types/archive";
 
 export async function getAllProjects(): Promise<CAMKDProject[]> {
-  // Mengubah urutan ke _createdAt desc agar karya paling baru di-publish berada di posisi pertama [0]
   const query = `*[_type == "project"] | order(_createdAt desc) {
     _id,
     title,
@@ -16,7 +15,9 @@ export async function getAllProjects(): Promise<CAMKDProject[]> {
     mainConcept,
     themes,
     visualPrinciples,
-    narrativePrinciples
+    narrativePrinciples,
+    externalLink,
+    externalLinkLabel
   }`;
 
   const projects = await client.fetch(query);
@@ -39,7 +40,9 @@ export async function getProjectBySlug(
     mainConcept,
     themes,
     visualPrinciples,
-    narrativePrinciples
+    narrativePrinciples,
+    externalLink,
+    externalLinkLabel
   }`;
 
   const project = await client.fetch(query, { slug });

@@ -79,5 +79,20 @@ export const projectType = defineType({
       title: "Prinsip Naratif",
       type: "text",
     }),
+    // FIELD BARU: LINK EKSTERNAL UNIVERSAL
+    defineField({
+      name: "externalLink",
+      title: "Tautan Eksternal (URL)",
+      type: "url",
+      description:
+        "Opsional. Masukkan URL penuh tempat konsumsi karya asli (misal: link Instagram, Medium, Substack, atau YouTube).",
+    }),
+    defineField({
+      name: "externalLinkLabel",
+      title: "Label Tautan Eksternal",
+      type: "string",
+      description:
+        "Opsional. Teks tombol yang akan muncul di situs. Contoh: 'Tonton di Instagram →' atau 'Baca di Blog →'. Jika kosong, default tombol adalah 'Kunjungi Platform Asli →'.",
+    }),
   ],
 });
