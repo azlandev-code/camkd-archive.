@@ -49,7 +49,7 @@ export default function AboutPage() {
           Tentang CAMKD Projects
         </h1>
         <p className="text-[13px] text-[#F9F1ED]/60 font-paramount tracking-wide">
-          Cara Aku Marah Kepada Dunia — AZLANISM PICTURES
+          Cara Aku Marah Kepada Dunia
         </p>
       </header>
 
