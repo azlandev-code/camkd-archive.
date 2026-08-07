@@ -15,29 +15,28 @@ export default function Navbar({ projects }: NavbarProps) {
     null,
   );
 
-  // Mengekstrak daftar kategori unik secara dinamis dari data karya Sanity
   const categories = Array.from(new Set(projects.map((p) => p.category)));
 
   return (
-    <header className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-800 text-neutral-200">
+    <header className="sticky top-0 z-50 bg-[#F9F1ED] text-[#13181F] border-b border-[#13181F]">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="font-serif text-lg tracking-widest uppercase hover:text-white transition"
+          className="font-stoke text-lg tracking-widest uppercase hover:opacity-80 transition"
         >
           CAMKD Archive
         </Link>
 
         {/* Navigation Items */}
-        <nav className="flex items-center space-x-8 text-sm tracking-wide">
-          <Link href="/" className="hover:text-white transition">
+        <nav className="flex items-center space-x-8 text-[13px] tracking-wide font-paramount-medium">
+          <Link href="/" className="hover:opacity-75 transition">
             Beranda
           </Link>
-          <Link href="/about" className="hover:text-white transition">
+          <Link href="/about" className="hover:opacity-75 transition">
             Tentang
           </Link>
-          <Link href="/biography" className="hover:text-white transition">
+          <Link href="/biography" className="hover:opacity-75 transition">
             Biografi
           </Link>
 
@@ -51,14 +50,14 @@ export default function Navbar({ projects }: NavbarProps) {
               setHoveredProject(null);
             }}
           >
-            <button className="flex items-center space-x-1 font-serif text-neutral-100 hover:text-white transition cursor-pointer">
+            <button className="flex items-center space-x-1 font-stoke hover:opacity-75 transition cursor-pointer">
               <span>Masterpieces of CAMKD</span>
-              <span className="text-xs opacity-50">▾</span>
+              <span className="text-[10px] opacity-60">▾</span>
             </button>
 
-            {/* FLYOUT TINGKAT 1: List Medium / Kategori (Perubahan: Rata Kanan 'right-0') */}
+            {/* FLYOUT TINGKAT 1: List Medium */}
             {isMainMenuOpen && (
-              <div className="absolute top-full right-0 w-56 bg-neutral-950 border border-neutral-800 rounded-sm shadow-2xl py-2 z-50">
+              <div className="absolute top-full right-0 w-56 bg-[#F9F1ED] text-[#13181F] border border-[#13181F] rounded-none py-2 z-50">
                 {categories.length > 0 ? (
                   categories.map((category) => {
                     const categoryProjects = projects.filter(
@@ -72,19 +71,19 @@ export default function Navbar({ projects }: NavbarProps) {
                         onMouseEnter={() => setActiveCategory(category)}
                       >
                         <div
-                          className={`flex items-center justify-between px-4 py-2.5 text-xs font-medium cursor-pointer transition ${
+                          className={`flex items-center justify-between px-4 py-2.5 text-[13px] font-paramount-medium cursor-pointer transition ${
                             activeCategory === category
-                              ? "bg-neutral-900 text-white"
-                              : "text-neutral-400 hover:text-white"
+                              ? "bg-[#13181F] text-[#F9F1ED]"
+                              : "text-[#13181F] hover:bg-[#13181F]/10"
                           }`}
                         >
                           <span className="text-[10px] opacity-40">◂</span>
                           <span>{category}</span>
                         </div>
 
-                        {/* FLYOUT TINGKAT 2: List Karya (Perubahan: Mekar ke Kiri 'right-full mr-0.5') */}
+                        {/* FLYOUT TINGKAT 2: List Karya */}
                         {activeCategory === category && (
-                          <div className="absolute top-0 right-full w-72 bg-neutral-950 border border-neutral-800 rounded-sm shadow-2xl py-2 mr-0.5 z-50">
+                          <div className="absolute top-0 right-full w-72 bg-[#F9F1ED] text-[#13181F] border border-[#13181F] rounded-none py-2 mr-0.5 z-50">
                             {categoryProjects.map((project) => (
                               <div
                                 key={project._id}
@@ -94,19 +93,19 @@ export default function Navbar({ projects }: NavbarProps) {
                               >
                                 <Link
                                   href={`/archive/${project.slug}`}
-                                  className="block px-4 py-2 text-xs text-neutral-300 hover:bg-neutral-900 hover:text-white transition truncate text-right"
+                                  className="block px-4 py-2 text-[13px] font-paramount text-[#13181F] hover:bg-[#13181F] hover:text-[#F9F1ED] transition truncate text-right"
                                 >
                                   {project.title}{" "}
-                                  <span className="text-neutral-500 font-mono">
+                                  <span className="opacity-60">
                                     ({project.year})
                                   </span>
                                 </Link>
 
-                                {/* TOOLTIP: Secuil Konteks Naratif (Perubahan: Mekar ke Kiri 'right-full mr-2') */}
+                                {/* TOOLTIP: Secuil Konteks */}
                                 {hoveredProject?._id === project._id &&
                                   project.taglineDropdown && (
-                                    <div className="absolute right-full top-0 mr-2 w-64 p-3 bg-neutral-900 border border-neutral-700 rounded text-[11px] text-neutral-300 italic shadow-xl z-50 pointer-events-none text-left">
-                                      <p className="font-mono text-[9px] uppercase tracking-wider text-neutral-500 not-italic mb-1">
+                                    <div className="absolute right-full top-0 mr-2 w-64 p-3 bg-[#13181F] text-[#F9F1ED] border border-[#F9F1ED] rounded-none text-[13px] font-paramount-italic shadow-none z-50 pointer-events-none text-left">
+                                      <p className="text-[10px] font-paramount-bold uppercase tracking-wider text-[#F9F1ED]/60 not-italic mb-1">
                                         Secuil Konteks
                                       </p>
                                       "{project.taglineDropdown}"
@@ -120,7 +119,7 @@ export default function Navbar({ projects }: NavbarProps) {
                     );
                   })
                 ) : (
-                  <p className="text-xs text-neutral-600 italic px-4 py-2 text-right">
+                  <p className="text-[13px] font-paramount-italic opacity-60 px-4 py-2 text-right">
                     Belum ada karya diarsipkan.
                   </p>
                 )}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function BiographyPage() {
   const infoboxData = [
@@ -50,62 +51,79 @@ export default function BiographyPage() {
   ];
 
   return (
-    <article className="max-w-4xl mx-auto px-6 py-16 text-neutral-300 space-y-16">
+    <article className="max-w-4xl mx-auto px-6 py-16 text-[#F9F1ED] space-y-16">
       {/* 1. HEADER SECTION */}
-      <header className="border-b border-neutral-800 pb-8">
-        <h1 className="text-3xl md:text-5xl font-serif text-white mb-3">
+      <header className="border-b border-[#F9F1ED]/20 pb-8">
+        <h1 className="text-[34px] md:text-[52px] font-stoke text-[#F9F1ED] mb-3 leading-tight">
           Biografi
         </h1>
-        <p className="text-xs md:text-sm text-neutral-500 font-mono tracking-wide">
+        <p className="text-[13px] text-[#F9F1ED]/60 font-paramount tracking-wide">
           Azlan — Inisiator & Kreator
         </p>
       </header>
 
       {/* GRID CONTAINER: INFOBOX & BABAK I */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
-        {/* INFOBOX (Artefak Ringkas) - Kolom Kanan pada Desktop */}
-        <aside className="md:col-span-1 md:order-2 bg-neutral-950 p-6 border border-neutral-900 rounded space-y-4">
-          <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500 border-b border-neutral-900 pb-2">
-            ARTEFAK IDENTITAS
-          </h2>
-          <dl className="space-y-3 text-xs">
-            {infoboxData.map((item) => (
-              <div key={item.label} className="space-y-0.5">
-                <dt className="text-neutral-500 font-mono text-[10px] uppercase tracking-wider">
-                  {item.label}
-                </dt>
-                <dd className="text-neutral-200 font-sans font-medium">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        {/* INFOBOX + FOTO PROFIL (Rasio 4:5, Zero Rounding, Border Siku) */}
+        <aside className="md:col-span-1 md:order-2 bg-[#13181F] p-6 border border-[#F9F1ED] rounded-none space-y-6">
+          {/* SLOT FOTO PROFIL LENGKAP */}
+          <div className="relative w-full aspect-[4/5] bg-[#13181F] border border-[#F9F1ED]/40 rounded-none overflow-hidden flex items-center justify-center">
+            <Image
+              src="/profile.jpg"
+              alt="Foto Profil Azlan"
+              fill
+              className="object-cover filter contrast-[1.05] brightness-95"
+              priority
+            />
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED]/60 border-b border-[#F9F1ED]/20 pb-2">
+              ARTEFAK IDENTITAS
+            </h2>
+            <dl className="space-y-3 text-[13px]">
+              {infoboxData.map((item) => (
+                <div key={item.label} className="space-y-0.5">
+                  <dt className="text-[#F9F1ED]/50 font-paramount-bold text-[10px] uppercase tracking-wider">
+                    {item.label}
+                  </dt>
+                  <dd className="text-[#F9F1ED] font-paramount">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </aside>
 
-        {/* BABAK I: Identitas & Ruang Tumbuh - Kolom Kiri pada Desktop */}
-        <section className="md:col-span-2 md:order-1 space-y-6 text-sm md:text-base font-serif leading-relaxed text-neutral-300">
-          <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500 font-sans">
+        {/* BABAK I: Identitas & Ruang Tumbuh */}
+        <section className="md:col-span-2 md:order-1 space-y-6 text-[16px] font-paramount leading-relaxed text-[#F9F1ED]/90">
+          <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED]/60">
             BABAK I: IDENTITAS & RUANG TUMBUH
           </h2>
 
           <p>
             Nama "Azlan" bermula dari tempat orang tuaku bekerja di Malaysia,
-            sebuah nama yang berakar dari kata <em>"Aslan"</em>—berarti singa,
+            sebuah nama yang berakar dari kata{" "}
+            <em className="font-paramount-italic">"Aslan"</em>—berarti singa,
             sebuah simbolisasi kekuatan, keberanian, dan tekad. Aku tumbuh dan
             dibesarkan di Kalimantan Barat.
           </p>
           <p>
             Mengenal latar belakang keluarga…{" "}
-            <strong className="text-white font-mono">-</strong>. Ada hal-hal
-            yang kupilih untuk tetap disimpan di ruang paling sunyi, menjadi
-            jeda yang tak perlu dijelaskan kepada siapa pun.
+            <strong className="text-[#F9F1ED] font-paramount-bold">-</strong>.
+            Ada hal-hal yang kupilih untuk tetap disimpan di ruang paling sunyi,
+            menjadi jeda yang tak perlu dijelaskan kepada siapa pun.
           </p>
           <p>
             Sejak dulu, aku menyadari satu kecenderungan dalam diriku: aku suka{" "}
-            <em>"membuat hal-hal sederhana menjadi rumit"</em>. Awalnya ini
-            terlihat pada kelas 11 SMK ketika aku mengerjakan tugas-tugas
-            sekolah. Alih-alih menyelesaikannya secara sekadar ada, aku selalu
-            datang dengan persiapan berlebih (<em>well-prepared</em>).
+            <em className="font-paramount-italic">
+              "membuat hal-hal sederhana menjadi rumit"
+            </em>
+            . Awalnya ini terlihat pada kelas 11 SMK ketika aku mengerjakan
+            tugas-tugas sekolah. Alih-alih menyelesaikannya secara sekadar ada,
+            aku selalu datang dengan persiapan berlebih (
+            <em className="font-paramount-italic">well-prepared</em>).
           </p>
           <p>
             Memasuki perkuliahan Informatika, kebiasaan yang tadinya aku kira
@@ -120,15 +138,15 @@ export default function BiographyPage() {
         </section>
       </div>
 
-      <hr className="border-neutral-900" />
+      <hr className="border-[#F9F1ED]/20" />
 
       {/* BABAK II: GARIS KETURUNAN MEDIUM */}
       <section className="space-y-8">
         <div className="space-y-2">
-          <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500">
+          <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED]/60">
             BABAK II: GARIS KETURUNAN MEDIUM
           </h2>
-          <p className="text-xs text-neutral-400 font-serif italic">
+          <p className="text-[13px] text-[#F9F1ED]/80 font-paramount-italic">
             Sumbu perkembangan kreatif dari waktu ke waktu.
           </p>
         </div>
@@ -137,17 +155,17 @@ export default function BiographyPage() {
           {mediumEvolution.map((item) => (
             <div
               key={item.number}
-              className="p-6 bg-neutral-950 border border-neutral-900 rounded space-y-2 hover:border-neutral-800 transition"
+              className="p-6 bg-[#13181F] border border-[#F9F1ED] rounded-none space-y-2 hover:border-[#F9F1ED]/70 transition"
             >
               <div className="flex items-center space-x-3">
-                <span className="text-xs font-mono text-neutral-500">
+                <span className="text-[13px] font-paramount-bold text-[#F9F1ED]/50">
                   [{item.number}]
                 </span>
-                <h3 className="text-base md:text-lg font-serif text-white">
+                <h3 className="text-[20px] font-stoke text-[#F9F1ED]">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-xs md:text-sm text-neutral-400 leading-relaxed font-sans pl-7">
+              <p className="text-[13px] text-[#F9F1ED]/80 leading-relaxed font-paramount pl-7">
                 {item.description}
               </p>
             </div>
@@ -155,66 +173,76 @@ export default function BiographyPage() {
         </div>
       </section>
 
-      <hr className="border-neutral-900" />
+      <hr className="border-[#F9F1ED]/20" />
 
       {/* BABAK III: KEDAMAIAN STOIK & DIALEKTIKA BATIN */}
       <section className="space-y-6 max-w-3xl">
-        <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500">
+        <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED]/60">
           BABAK III: KEDAMAIAN STOIK & DIALEKTIKA BATIN
         </h2>
 
-        <div className="space-y-6 text-sm md:text-base font-serif leading-relaxed text-neutral-300">
+        <div className="space-y-6 text-[16px] font-paramount leading-relaxed text-[#F9F1ED]/90">
           <p>
             Ketertarikanku pada filsafat membawaku menemu Stoikisme—sebuah
             ajaran yang kurasa paling relevan untuk bertahan di tengah
             riuk-pikuk zaman modern. Aku bahkan pernah menulis buku catatan
-            pribadi berjudul <em>"Cara Menjalani Hidup dengan Stoikisme"</em>.
+            pribadi berjudul{" "}
+            <em className="font-paramount-italic">
+              "Cara Menjalani Hidup dengan Stoikisme"
+            </em>
+            .
           </p>
           <p>
             Stoikisme mengajarkanku bahwa seluruh ucapan, penilaian, dan
             pandangan orang lain di luar sana bersifat netral. Tinggal isi
             kepala kita yang menentukan apakah kata-kata itu akan menjadi makian
             atau angin lalu. Ilmu dasar ini menjadi penampar otomatis saat
-            pikiranku mulai <em>overthinking</em> atau terintimidasi oleh
-            hal-hal yang tidak berada di bawah kendaliku.
+            pikiranku mulai{" "}
+            <em className="font-paramount-italic">overthinking</em> atau
+            terintimidasi oleh hal-hal yang tidak berada di bawah kendaliku.
           </p>
 
-          {/* Highlight Emas Refleksi Batin */}
-          <div className="p-6 bg-neutral-950 border-l-2 border-neutral-400 my-6 space-y-2 italic">
-            <p className="text-base md:text-lg text-white">
+          {/* Highlight Refleksi Batin */}
+          <div className="p-6 bg-[#13181F] border-l-2 border-[#F9F1ED] rounded-none my-6 space-y-2 font-paramount-italic">
+            <p className="text-[20px] font-stoke text-[#F9F1ED]">
               "Di luar, aku dikenal sebagai orang yang sangat tertutup dan
               sunyi. Namun kenyataannya:{" "}
-              <strong>otakku ini sangat berisik.</strong> Diluarnya sunyi,
-              tetapi didalamnya tidak pernah kosong."
+              <strong className="font-paramount-bold">
+                otakku ini sangat berisik.
+              </strong>{" "}
+              Diluarnya sunyi, tetapi didalamnya tidak pernah kosong."
             </p>
           </div>
 
           <p>
-            Karena itulah <strong>CAMKD Projects</strong> lahir. Proyek ini
-            adalah wadah bagiku untuk mengekspresikan kebisingan batin tersebut.
-            Sebuah tempat untuk bercerita secara jujur ketika mulutku enggan
-            berucap.
+            Karena itulah{" "}
+            <strong className="font-paramount-bold">CAMKD Projects</strong>{" "}
+            lahir. Proyek ini adalah wadah bagiku untuk mengekspresikan
+            kebisingan batin tersebut. Sebuah tempat untuk bercerita secara
+            jujur ketika mulutku enggan berucap.
           </p>
         </div>
       </section>
 
-      <hr className="border-neutral-900" />
+      <hr className="border-[#F9F1ED]/20" />
 
       {/* BABAK IV: ARAH KE DEPAN & CITA-CITA */}
       <section className="space-y-6 max-w-3xl">
-        <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500">
+        <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED]/60">
           BABAK IV: ARAH KE DEPAN & CITA-CITA
         </h2>
 
-        <div className="space-y-6 text-sm md:text-base font-serif leading-relaxed text-neutral-300">
+        <div className="space-y-6 text-[16px] font-paramount leading-relaxed text-[#F9F1ED]/90">
           <p>
             Masa sekarang adalah masa eksplorasi dan eksperimen tanpa
             terburu-buru. Dalam perjalanan akademis, aku mendalami ilmu
-            Informatika dengan ketertarikan pada <em>UI/UX Design</em>. Namun
-            jika ditanya mengenai dorongan cita-cita paling kuat di dalam
-            dadaku, jawabannya selalu sama:{" "}
-            <strong>
-              menjadi seorang Sutradara Film (<em>Film Director</em>)
+            Informatika dengan ketertarikan pada{" "}
+            <em className="font-paramount-italic">UI/UX Design</em>. Namun jika
+            ditanya mengenai dorongan cita-cita paling kuat di dalam dadaku,
+            jawabannya selalu sama:{" "}
+            <strong className="font-paramount-bold">
+              menjadi seorang Sutradara Film (
+              <em className="font-paramount-bold-italic">Film Director</em>)
             </strong>
             .
           </p>
@@ -235,27 +263,27 @@ export default function BiographyPage() {
         </div>
       </section>
 
-      <hr className="border-neutral-900" />
+      <hr className="border-[#F9F1ED]/20" />
 
       {/* BABAK V: JEMBATAN PENUTUP */}
       <section className="space-y-6 text-center py-6">
-        <p className="text-lg md:text-2xl font-serif italic text-white max-w-2xl mx-auto">
+        <p className="text-[20px] font-stoke opacity-90 max-w-2xl mx-auto">
           "Pada akhirnya, aku berkarya bukan untuk meminta dimengerti, melainkan
           untuk meninggalkan kesaksian bahwa aku pernah ada dan berjuang."
         </p>
 
-        <p className="text-xs md:text-sm text-neutral-400 font-serif pt-4">
+        <p className="text-[13px] font-paramount opacity-80 pt-4">
           Selusuri lebih dalam manifesto proyek ini pada halaman{" "}
           <Link
             href="/about"
-            className="text-neutral-100 underline underline-offset-4 hover:text-white transition font-sans font-medium"
+            className="underline underline-offset-4 font-paramount-bold hover:opacity-100 transition"
           >
             Tentang
           </Link>
           , atau saksikan langsung artefak perlawanan visual di dalam{" "}
           <Link
             href="/"
-            className="text-neutral-100 underline underline-offset-4 hover:text-white transition font-sans font-medium"
+            className="underline underline-offset-4 font-paramount-bold hover:opacity-100 transition"
           >
             Arsip Karya
           </Link>

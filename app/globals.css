@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
+/* 1. DEKLARASI PARAMOUNT FONTS (EXPLICIT FONT-FAMILY NAMES) */
+@font-face {
+  font-family: "Paramount Regular";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Paramount Regular"),
+    url("/fonts/Paramount-Regular-TRIAL-BF64ab7e43e58f2.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Paramount Italic";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Paramount Italic"),
+    url("/fonts/Paramount-Italic-TRIAL-BF64ab7e4402014.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Paramount Medium";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Paramount Medium"),
+    url("/fonts/Paramount-Medium-TRIAL-BF64ab7e437fa34.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Paramount Bold";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Paramount Bold"),
+    url("/fonts/Paramount-Bold-TRIAL-BF64ab7e43f201f.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Paramount Bold Italic";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Paramount Bold Italic"),
+    url("/fonts/Paramount-BoldItalic-TRIAL-BF64ab7e4408acd.woff") format("woff");
+}
+
+/* 2. DESIGN SYSTEM COLOR VARIABLES */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --canvas-navy: #13181f;
+  --cream-warm: #f9f1ed;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas-navy);
+  color: var(--cream-warm);
+  font-family: "Paramount Regular", Georgia, serif;
+}
+
+/* Utility classes untuk pemanggilan varian Paramount secara eksplisit */
+.font-paramount {
+  font-family: "Paramount Regular", Georgia, serif;
+}
+.font-paramount-italic {
+  font-family: "Paramount Italic", Georgia, serif;
+}
+.font-paramount-medium {
+  font-family: "Paramount Medium", Georgia, serif;
+}
+.font-paramount-bold {
+  font-family: "Paramount Bold", Georgia, serif;
+}
+.font-paramount-bold-italic {
+  font-family: "Paramount Bold Italic", Georgia, serif;
+}
+.font-stoke {
+  font-family: var(--font-stoke), serif;
 }

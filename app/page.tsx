@@ -5,35 +5,33 @@ import { urlFor } from "@/lib/sanity";
 
 export default async function HomePage() {
   const projects = await getAllProjects();
-
-  // Ambil 1 karya paling akhir diarsipkan
   const latestProject = projects.length > 0 ? projects[0] : null;
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-16 text-neutral-200">
+    <div className="max-w-4xl mx-auto px-6 py-16 text-[#F9F1ED]">
       {/* HERO SECTION */}
-      <section className="text-center space-y-6 max-w-3xl mx-auto pt-8 pb-12">
-        <h1 className="text-4xl md:text-6xl font-serif tracking-tight text-white">
+      <section className="text-center space-y-6 max-w-2xl mx-auto pt-4 pb-8">
+        <h1 className="text-[34px] md:text-[52px] font-stoke tracking-tight text-[#F9F1ED] leading-tight">
           Cara Aku Marah Kepada Dunia
         </h1>
-        <p className="text-lg md:text-xl text-neutral-400 font-serif italic">
+        <p className="text-[20px] font-stoke opacity-80">
           "Marah di sini berarti tetap hidup, tetap berkarya."
         </p>
 
-        <p className="text-sm md:text-base text-neutral-400 leading-relaxed max-w-2xl mx-auto pt-2">
+        <p className="text-[16px] font-paramount leading-relaxed opacity-90 max-w-xl mx-auto pt-2">
           Arsip digital dan dokumen eksistensial atas batin yang enggan
           berteriak. Sebuah ruang sunyi di mana ketidakberdayaan, isolasi, dan
           amarah dieksekusi menjadi artefak visual—lahir dari alasan, bukan
           sekadar hiasan.
         </p>
 
-        {/* Jembatan Tautan Inline Menuju Halaman 'Tentang' */}
-        <p className="text-xs text-neutral-500 font-serif pt-4">
+        {/* Jembatan Tautan Inline */}
+        <p className="text-[13px] font-paramount opacity-70 pt-2">
           Mengenal lebih jauh alasan mengapa ruang ini dibangun? Selusuri
           manifesto lengkap di halaman{" "}
           <Link
             href="/about"
-            className="text-neutral-200 underline underline-offset-4 hover:text-white transition"
+            className="underline underline-offset-4 font-paramount-bold hover:opacity-100 transition"
           >
             Tentang
           </Link>{" "}
@@ -41,9 +39,9 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* HERO VISUAL CONTAINER (Inspirasi Edvard Munch) */}
+      {/* HERO VISUAL CONTAINER (Zero Rounding, Siku Tajam, Border #F9F1ED) */}
       <section className="my-8">
-        <div className="relative w-full h-[50vh] md:h-[65vh] bg-neutral-950 border border-neutral-900 rounded overflow-hidden flex items-center justify-center">
+        <div className="relative w-full h-[45vh] max-h-[480px] min-h-[320px] bg-[#13181F] border border-[#F9F1ED] rounded-none overflow-hidden flex items-center justify-center">
           {latestProject &&
           latestProject.galleryImages &&
           latestProject.galleryImages.length > 0 ? (
@@ -56,8 +54,8 @@ export default async function HomePage() {
             />
           ) : (
             <div className="text-center space-y-2">
-              <span className="text-4xl">🔵</span>
-              <p className="text-xs font-mono text-neutral-600">
+              <span className="text-3xl">🔵</span>
+              <p className="text-[13px] font-paramount opacity-60">
                 CAMKD HERO VISUAL
               </p>
             </div>
@@ -65,44 +63,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <hr className="border-neutral-900 my-16" />
+      <hr className="border-[#F9F1ED]/20 my-16" />
 
-      {/* SECTION KARYA TERBARU (Dinamis — 1 Karya Paling Baru) */}
+      {/* SECTION KARYA TERBARU */}
       {latestProject ? (
-        <section className="space-y-8">
+        <section className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs uppercase font-mono tracking-widest text-neutral-500">
+            <h2 className="text-[13px] font-paramount-bold uppercase tracking-widest opacity-60">
               KARYA TERBARU
             </h2>
-            <span className="text-xs text-neutral-600 font-mono">
+            <span className="text-[13px] font-paramount opacity-60">
               {latestProject.year}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-neutral-950 p-8 border border-neutral-900 rounded">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-[#13181F] p-8 border border-[#F9F1ED] rounded-none">
             <div className="space-y-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500">
+              <span className="text-[13px] font-paramount-bold uppercase tracking-widest opacity-60">
                 {latestProject.category}
               </span>
-              <h3 className="text-2xl md:text-3xl font-serif text-white">
+              <h3 className="text-[26px] font-stoke text-[#F9F1ED]">
                 {latestProject.title}
               </h3>
 
               {latestProject.subheading && (
-                <p className="text-sm italic text-neutral-400 font-serif">
+                <p className="text-[16px] font-paramount-italic opacity-80">
                   "{latestProject.subheading}"
                 </p>
               )}
 
-              {/* Teks Ringkasan Naratif Dinamis (Fallback ke taglineDropdown jika mainConcept kosong) */}
-              <p className="text-xs text-neutral-400 leading-relaxed line-clamp-4">
+              <p className="text-[13px] font-paramount leading-relaxed opacity-80 line-clamp-3">
                 {latestProject.mainConcept || latestProject.taglineDropdown}
               </p>
 
-              <div className="pt-4">
+              <div className="pt-2">
                 <Link
                   href={`/archive/${latestProject.slug}`}
-                  className="inline-block text-xs uppercase font-mono tracking-widest text-white border-b border-neutral-600 hover:border-white pb-1 transition"
+                  className="inline-block text-[13px] font-paramount-bold uppercase tracking-widest text-[#F9F1ED] border-b border-[#F9F1ED] hover:opacity-80 pb-1 transition"
                 >
                   BUKA ARSIP KARYA →
                 </Link>
@@ -112,7 +109,7 @@ export default async function HomePage() {
             {/* Thumbnail Poster Karya Terbaru */}
             {latestProject.galleryImages &&
               latestProject.galleryImages.length > 0 && (
-                <div className="relative h-80 w-full bg-neutral-900 overflow-hidden rounded border border-neutral-800">
+                <div className="relative h-64 w-full bg-[#13181F] overflow-hidden rounded-none border border-[#F9F1ED]/40">
                   <Image
                     src={urlFor(latestProject.galleryImages[0]).url()}
                     alt={latestProject.title}
@@ -124,7 +121,7 @@ export default async function HomePage() {
           </div>
         </section>
       ) : (
-        <div className="text-center py-12 text-xs text-neutral-600 font-mono">
+        <div className="text-center py-12 text-[13px] font-paramount opacity-50">
           Belum ada karya yang diarsipkan.
         </div>
       )}

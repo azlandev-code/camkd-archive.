@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Stoke } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { getAllProjects } from "@/lib/queries";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const stoke = Stoke({
+  weight: ["300", "400"],
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-stoke",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,17 +21,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Mengambil data karya langsung dari Sanity secara asynchronous
   const projects = await getAllProjects();
 
   return (
-    <html lang="id">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-neutral-100 min-h-screen flex flex-col`}
-      >
+    <html lang="id" className={stoke.variable}>
+      <body className="antialiased bg-[#13181F] text-[#F9F1ED] min-h-screen flex flex-col font-paramount selection:bg-[#F9F1ED] selection:text-[#13181F]">
         <Navbar projects={projects} />
         <main className="flex-grow">{children}</main>
-        <footer className="border-t border-neutral-900 py-8 text-center text-xs text-neutral-600">
+        {/* FOOTER: Part of Sandwich Framing (#F9F1ED background with #13181F text) */}
+        <footer className="bg-[#F9F1ED] text-[#13181F] py-6 px-6 text-center text-[13px] font-paramount border-t border-[#F9F1ED]">
           © {new Date().getFullYear()} CAMKD PROJECTS. All Rights Reserved.
         </footer>
       </body>
